@@ -1,0 +1,34 @@
+# Lower bounds only: pip resolves the newest compatible build for Python 3.13.
+# After the first successful install we freeze the exact set to requirements.lock.txt
+# so the Docker image and the local venv are reproducible.
+
+# ---- API layer ----
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# ---- Ingestion ----
+pypdf>=5.0                    # PDF -> text (BSD licence, pure Python)
+sentence-transformers>=3.0    # embedding + cross-encoder models (pulls torch CPU)
+transformers>=4.44            # tokenizer used for exact 500/50 token chunking
+qdrant-client>=1.12           # vector store client
+rank-bm25>=0.2.2              # BM25Okapi for the lexical half of hybrid search
+
+# ---- Generation ----
+google-genai>=1.0             # Gemini SDK (primary provider, free tier)
+ollama>=0.4                   # local provider fallback
+
+# ---- Evaluation ----
+# ragas 0.4 uses its own llm_factory (google-genai + instructor) and a native HF embedding
+# wrapper, so no langchain-* packages are needed.
+ragas>=0.2
+datasets>=3.0                 # RAGAS works on HF Dataset objects
+instructor>=1.0               # structured-output driver behind ragas.llms.llm_factory
+pandas>=2.2                   # results aggregation
+
+# ---- Dev / test ----
+pytest>=8.0
+httpx>=0.27                   # FastAPI TestClient transport
+ruff>=0.6
+python-multipart

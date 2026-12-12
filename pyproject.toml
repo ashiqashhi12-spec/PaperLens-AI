@@ -1,0 +1,15 @@
+# Tool configuration only. The app is run from the repo root
+# (`uvicorn app.main:app`, `python -m scripts.ingest`), so no packaging/build step
+# is needed and there is no [project] table to drift out of sync with requirements.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]   # pyflakes, pycodestyle, import sort, pyupgrade, bugbear
+ignore = ["E501"]                              # line length is enforced by the formatter, not lint
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

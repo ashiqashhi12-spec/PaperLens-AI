@@ -1,0 +1,21 @@
+.git
+.gitignore
+.venv
+.uv-cache
+.cache
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.log
+
+# data is mounted at runtime, never baked into the image
+data/
+evaluation/results/
+
+# tests and docs are not needed to serve
+tests/
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore

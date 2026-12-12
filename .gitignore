@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Secrets (never commit; .env.example is the template) ---
+.env
+.env.*
+!.env.example
+
+# --- Raw + derived data (reproducible from the PDF, so not tracked) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Eval artifacts: keep the markdown table, drop bulky per-sample dumps ---
+evaluation/results/*
+!evaluation/results/.gitkeep
+!evaluation/results/*.md
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# --- Model cache (sentence-transformers / HF) ---
+.cache/
+hf_cache/
+
+# --- Build/install scratch (uv cache, logs) ---
+.uv-cache/
+*.log
+.tmp/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db

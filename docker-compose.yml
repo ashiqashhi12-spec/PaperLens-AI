@@ -1,0 +1,50 @@
+
+# Local infrastructure.
+#
+#   docker compose up -d qdrant     vector store only
+#   docker compose up -d --build    + the API container
+#   docker compose logs -f app      API logs
+#   docker compose down             stop (keeps volumes)
+#   docker compose down -v          stop and drop volumes
+
+name: attention-rag
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: attention-rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 15s
+
+  app:
+    build:
+      context: .
+    container_name: attention-rag-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      HF_HOME: /app/.cache/hf
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/app/.cache/hf
+    depends_on:
+      - qdrant
+
+volumes:
+  qdrant_data:
+  hf_cache:
